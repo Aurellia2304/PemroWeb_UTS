@@ -1,0 +1,44 @@
+.hero {
+  padding: 56px 0;
+  height: 800px;
+}
+
+.hero-inner {
+  display: flex;
+  gap: 40px;
+  align-items: center;
+}
+
+.hero-card {
+  flex: 1;
+  max-width: 560px;
+}
+
+.hero-title {
+  font-size: 80px;
+  margin: 0 0 8px;
+  color: #4a2d3a;
+}
+
+.hero-sub {
+  margin: 0 0 16px;
+  color: #7a606b;
+  font-size: 18px;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.hero-visual {
+  flex: 1;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.hero-image {
+  width: 450px;
+  height: auto;
+  border-radius: 20px;
+}

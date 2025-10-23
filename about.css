@@ -1,0 +1,65 @@
+.hero {
+  padding: 56px 0;
+  height: 800px;
+}
+
+.about,
+.testimonials {
+  text-align: center;
+}
+
+.testimonials {
+  padding: 80px 0;
+}
+
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+.testimonial-card {
+  background: var(--card);
+  border-radius: 16px;
+  padding: 30px;
+  box-shadow: var(--shadow);
+}
+
+.testimonial-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.testimonial-avatar {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-right: 15px;
+}
+
+.testimonial-info h4 {
+  margin: 0 0 5px;
+  color: #4a2d3a;
+}
+
+.testimonial-info p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.testimonial-text {
+  color: #7a606b;
+  margin-bottom: 15px;
+}
+
+.testimonial-rating {
+  color: #ffc107;
+}
+
+@media (max-width: 768px) {
+  .testimonials-grid {
+    grid-template-columns: 1fr;
+  }
+}

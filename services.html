@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+  <head>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Elia Ice — Sweeties</title>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="services.css" />
+
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <div class="brand">
+          <div class="title">
+            <big>Elia Ice Cream — Sweetness in Every Scoop!</big>
+          </div>
+        </div>
+
+        <nav class="nav">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="about.html" class="nav-link">About</a>
+          <a href="menu.html" class="nav-link">Menu</a>
+          <a href="services.html" class="nav-link">Services</a>
+          <img src="images/shoping.jpeg" alt="Cart" class="cart-icon" />
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section
+        id="home"
+        class="hero"
+        style="background-image: url('images/banner-bg.png')"
+      ></section>
+
+      <!-- SERVICES -->
+      <section id="services" class="section services">
+        <div class="container">
+          <h3 class="section-title">Services</h3>
+          <div class="grid">
+            <div class="service-item">
+              <h5>Custom Catering</h5>
+              <p>
+                Themed ice cream creations for your special occasions—birthdays,
+                weddings, and celebrations!
+              </p>
+              <button class="btn ghost" data-behavior="toggle" onclick="confirmBooking()">Book</button>
+            </div>
+            <div class="service-item">
+              <h5>Bulk Orders</h5>
+              <p>
+                Wholesale prices for large events and businesses. Ideal for cafes
+                and large celebrations!
+              </p>
+              <button class="btn ghost" data-behavior="toggle" onclick="confirmExplore()">Explore</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" class="section contact">
+        <div class="container">
+          <h3 class="section-title-contact">Contact</h3>
+          <p class="section-desc-contact">Have a question? You can ask it here.</p>
+          <form class="contact-form" onsubmit="return false;">
+            <input type="text" placeholder="Name" class="input" id="contact-name" />
+            <input type="email" placeholder="Email" class="input" id="contact-email" />
+            <textarea placeholder="Message" class="input" rows="4" id="contact-message"></textarea>
+            <div class="form-actions">
+              <button class="btn primary" onclick="confirmSendMessage()">Send</button>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <small
+          >© <span id="year"></span> Elia Ice — By Aurellia Mezaluna Azwa</small
+        >
+        <div class="tiny-links">
+          <button class="tiny-btn" data-behavior="toggle">❤</button>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      document.addEventListener("click", (e) => {
+        const btn = e.target.closest('[data-behavior="toggle"]');
+        if (btn) btn.classList.toggle("clicked");
+      });
+
+      function confirmBooking() {
+        var yakin = confirm("Apakah Anda ingin booking catering ice cream untuk acara Anda?");
+        if (yakin) {
+          window.open("https://wa.me/6281234567890?text=Halo%20Elia%20Ice%20Cream,%20saya%20ingin%20booking%20catering", "_blank");
+        }
+      }
+
+      function confirmExplore() {
+        var yakin = confirm("Apakah Anda ingin informasi lebih lanjut tentang bulk orders?");
+        if (yakin) {
+          window.open("https://wa.me/6281234567890?text=Halo%20Elia%20Ice%20Cream,%20saya%20ingin%20tanya%20tentang%20bulk%20orders", "_blank");
+        }
+      }
+
+      function confirmSendMessage() {
+        var name = document.getElementById('contact-name').value;
+        var email = document.getElementById('contact-email').value;
+        var message = document.getElementById('contact-message').value;
+        
+        if (!name || !email || !message) {
+          alert("Harap isi semua field terlebih dahulu!");
+          return;
+        }
+        
+        var yakin = confirm("Apakah Anda yakin ingin mengirim pesan ini?");
+        if (yakin) {
+          alert("Pesan Anda telah terkirim! 🍦\nKami akan membalas dalam 1x24 jam.");
+          document.querySelector('.contact-form').reset();
+        }
+      }
+
+      document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>
