@@ -1,63 +1,161 @@
 <!DOCTYPE html>
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Elia Ice — Sweeties</title>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Elia Ice Cream — Sweetness in Every Scoop!</title>
 
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Google Font -->
     <link
       href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap"
       rel="stylesheet"
     />
 
-    <link rel="stylesheet" href="style.css" />
-    <link rel="stylesheet" href="home.css" />
+    <style>
+      body {
+        font-family: "Poppins", sans-serif;
+        background-color: #fff8fb;
+        color: #444;
+      }
+
+      .navbar {
+        background-color: #f9c5d1;
+      }
+
+      .navbar-brand {
+        font-weight: 600;
+        color: #6b4e57 !important;
+      }
+
+      .nav-link {
+        color: #6b4e57 !important;
+        font-weight: 500;
+      }
+
+      .nav-link:hover {
+        color: #e75480 !important;
+      }
+
+      .hero {
+        background: linear-gradient(180deg, #ffe5ec 0%, #fff8fb 100%);
+        text-align: center;
+        padding: 80px 20px;
+      }
+
+      .hero h1 {
+        font-weight: 700;
+        color: #e75480;
+      }
+
+      .hero p {
+        color: #6b4e57;
+        font-size: 1.1rem;
+      }
+
+      .btn-primary {
+        background-color: #f4a1b7;
+        border: none;
+      }
+
+      .btn-primary:hover {
+        background-color: #e75480;
+      }
+
+      .btn-outline-primary {
+        border-color: #f4a1b7;
+        color: #e75480;
+      }
+
+      .btn-outline-primary:hover {
+        background-color: #f4a1b7;
+        color: white;
+      }
+
+      footer {
+        background-color: #f9c5d1;
+        color: #6b4e57;
+        padding: 15px 0;
+        text-align: center;
+        font-size: 0.9rem;
+      }
+
+      img.hero-img {
+        max-width: 300px;
+        border-radius: 50%;
+        margin-top: 30px;
+      }
+    </style>
   </head>
+
   <body>
-    <header class="site-header">
-      <div class="container header-inner">
-        <div class="brand">
-          <div class="title">
-            <big>Elia Ice Cream — Sweetness in Every Scoop!</big>
-          </div>
-        </div>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light">
+      <div class="container">
+        <a class="navbar-brand" href="#"> Elia Ice Cream</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
 
-        <nav class="nav">
-          <a href="index.html" class="nav-link">Home</a>
-          <a href="about.html" class="nav-link">About</a>
-          <a href="menu.html" class="nav-link">Menu</a>
-          <a href="services.html" class="nav-link">Services</a>
-          <img src="images/shoping.jpeg" alt="Cart" class="cart-icon" />
-        </nav>
+        <div
+          class="collapse navbar-collapse justify-content-end"
+          id="navbarNav"
+        >
+          <ul class="navbar-nav">
+            <li><a class="nav-link" href="index.html">Home</a></li>
+            <li><a class="nav-link active" href="about.html">About</a></li>
+            <li><a class="nav-link" href="menu.php">Menu</a></li>
+            <li><a class="nav-link" href="services.html">Services</a></li>
+            <li><a class="nav-link" href="login.php">Admin</a></li>
+          </ul>
+        </div>
       </div>
-    </header>
+    </nav>
 
-    <main>
-      <section
-        id="home"
-        class="hero"
-        style="background-image: url('images/banner-bg.png')"
-      >
-        <div class="container hero-inner">
-          <div class="hero-card">
-            <h2 class="hero-title">Instant Mood Booster!</h2>
-            <p class="hero-sub">
-              Bad day? Our creamy pastel ice cream turns frowns upside down in
-              just one spoonful.
-            </p>
-            <div class="hero-actions">
-              <a href="menu.html" class="btn primary">Order Now</a>
-              <a href="about.html" class="btn ghost">Testimoni</a>
-            </div>
-          </div>
-          <div class="hero-visual">
-            <img
-              src="images/logo.png"
-              alt="Elia Ice Cream"
-              class="hero-image"
-            />
-          </div>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container">
+        <h1>Instant Mood Booster!</h1>
+        <p>
+          Bad day? Our creamy pastel ice cream turns frowns upside down in just
+          one spoonful.
+        </p>
+        <div class="mt-4">
+          <a href="menu.php" class="btn btn-primary btn-lg me-2">Order Now</a>
+          <a href="about.html" class="btn btn-outline-primary btn-lg"
+            >Testimoni</a
+          >
         </div>
-      </section>
-    </main>
+        <div>
+          <img
+            src="images/logo.png"
+            alt="Elia Ice Cream"
+            class="hero-img mt-4"
+          />
+        </div>
+      </div>
+    </section>
 
-    <script src="script.js"></script>
+    <!-- Footer -->
+    <footer>
+      © <span id="year"></span> Elia Ice Cream — Sweetness in Every Scoop!
+    </footer>
+
+    <script>
+      document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   </body>
 </html>
